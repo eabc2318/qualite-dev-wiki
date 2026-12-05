@@ -108,7 +108,7 @@ public class Main {
     System.out.println("Tableau 1 trier par tri bulle:" + tab1);
     algo.setStrategieTri(new TriSelection());
     algo.AlgoTrier(tab2);
-    System.out.println("Tableau 2 trier par tri :" + tab2);
+    System.out.println("Tableau 2 trier par tri sélection:" + tab2);
   }
 }
 ```
