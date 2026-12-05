@@ -6,28 +6,69 @@ Le patron Stratégie résout ce problème en extrayant chaque variante dans une 
 
 En Java, ce patron se retrouve notamment avec l'interface Comparator utilisée pour le tri ou avec les expressions lambda lorsque le comportement tient en une seule opération. Ses principaux atouts sont la réduction des conditions répétitives, la souplesse d'évolution et la clarté de séparation des règles métier. En contrepartie, il multiplie le nombre de petites classes dans le projet et impose que le code appelant sélectionné ou fournisse la stratégie adaptée.
 
-StrategieTri.java :
+**StrategieTri.java :**
 ```java
 import java.util.List;
 
 public interface StrategieTri {
-  public void trier(List<int> tab);
+  public void trier(List<Integer> tab);
 }
 ```
 
-TriBulle.java :
+**TriBulle.java :**
 ```java
 import java.util.ArrayList;
 import java.util.List;
 
 public class TriBulle implements StrategieTri {
-  public void trier(List<int> tab) {
-    
+  public TriBulle() {}
+  
+  public void trier(List<Integer> tab) {
+    int n = liste.size();
+    for (int i = 0; i < n - 1; i++) {
+        boolean echange = false;
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (liste.get(j) > liste.get(j + 1)) {
+                int temp = liste.get(j);
+                liste.set(j, liste.get(j + 1));
+                liste.set(j + 1, temp);
+                echange = true;
+            }
+        }
+        if (!echange) break;
+    }
   }
 }
 ```
 
-AlgoTrieTableau.java :
+**TriSelection.java :**
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class TriSelection implements StrategieTri {
+  public TriSelection() {}
+  
+  public void trier(List<Integer> tab) {
+    int n = liste.size();
+    for (int i = 0; i < n - 1; i++) {
+        int indiceMin = i;
+        for (int j = i + 1; j < n; j++) {
+            if (liste.get(j) < liste.get(indiceMin)) {
+                indiceMin = j;
+            }
+        }
+        if (indiceMin != i) {
+            int temp = liste.get(i);
+            liste.set(i, liste.get(indiceMin));
+            liste.set(indiceMin, temp);
+        }
+    }
+  }
+}
+```
+
+**AlgoTrieTableau.java :**
 ```java
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +82,7 @@ public class AlgoTrieTableau {
     this.strategie = strategie;
   }
 
-  public void AlgoTrier(List<int> tab) {
+  public void AlgoTrier(List<Integer> tab) {
     if (strategie !== null && tab !== null) {
       strategie.trier(tab);
     }
@@ -49,17 +90,23 @@ public class AlgoTrieTableau {
 }
 ```
 
-Main.java :
+**Main.java :**
 ```java
 import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
   public static void main(String[] args) {
-    List<int> tab1 = new ArrayList<>(List.of(5, 9, 4, 1, 3));
-    List<int> tab2 = new ArrayList<>(List.of(5, 9, 4, 1, 3));
+    List<Integer> tab1 = new ArrayList<>(List.of(5, 9, 4, 1, 3));
+    List<Integer> tab2 = new ArrayList<>(List.of(5, 9, 4, 1, 3));
 
     AlgoTrieTableau algo = new AlgoTrieTableau();
+    algo.setStrategieTri(new TriBulle());
+    algo.AlgoTrier(tab1);
+    System.out.println("Tableau 1 trier par tri bulle:" + tab1);
+    algo.setStrategieTri(new TriSelection());
+    algo.AlgoTrier(tab2);
+    System.out.println("Tableau 2 trier par tri :" + tab2);
   }
 }
 ```
