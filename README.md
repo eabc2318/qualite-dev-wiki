@@ -1,7 +1,6 @@
 # TD5 — Modèles de conception : Stratégie et Injection de dépendances
 
-### Patron Stratégie
-[]
+### Patrons
+- <a href="Strategie">Stratégie<a>
 
-### Patron Injection de dépendances
-[]
+- <a href="InjectionDependance.md">Injection de dépendances<a>
