@@ -13,7 +13,7 @@ En Java, ce patron se retrouve notamment avec l'interface Comparator utilisée p
 import java.util.List;
 
 public interface StrategieTri {
-  public void trier(List<Integer> tab);
+  public void trier(List<Integer> liste);
 }
 ```
 
@@ -25,7 +25,7 @@ import java.util.List;
 public class TriBulle implements StrategieTri {
   public TriBulle() {}
   
-  public void trier(List<Integer> tab) {
+  public void trier(List<Integer> liste) {
     int n = liste.size();
     for (int i = 0; i < n - 1; i++) {
         boolean echange = false;
@@ -51,7 +51,7 @@ import java.util.List;
 public class TriSelection implements StrategieTri {
   public TriSelection() {}
   
-  public void trier(List<Integer> tab) {
+  public void trier(List<Integer> liste) {
     int n = liste.size();
     for (int i = 0; i < n - 1; i++) {
         int indiceMin = i;
