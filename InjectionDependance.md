@@ -24,4 +24,18 @@ public interface ServiceNotification {
 
 
 
+**NotificationEmail.java :**
+```java
+public class NotificationEmail implements ServiceNotification {
+  private String adresse;
+
+  public NotificationEmail(String adresse) {
+    this.adresse = adresse;
+  }
+
+  public void envoyer(String message) {
+    System.out.println("Mail envoyé à " + adresse + " : " + message);
+  }
+}
+
 
