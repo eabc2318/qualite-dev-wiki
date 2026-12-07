@@ -14,6 +14,33 @@ En Java, on retrouve cette logique partout dans les frameworks comme Spring, ou 
 
 Un de ses plus grands points forts est qu’on réduit le couplage, qu’on facilite les tests avec des fausses implémentations et qu’on voit tout de suite de quoi une classe a besoin. Par contre, quand le projet grossit avec plein de classes et de dépendances, assembler tout à la main peut vite devenir lourd si on n’a pas une bonne organisation ou un outil dédié.
 
+## Diagramme de classes
+
+```mermaid
+classDiagram
+    ServiceCommande --> ServiceNotification
+    ServiceNotification <|-- NotificationEmail
+    ServiceNotification <|-- NotificationSms
+    ServiceNotification <|-- NotificationTest
+
+    class ServiceCommande {
+        serviceNotification
+        validerCommande()
+    }
+    class ServiceNotification {
+        envoyer()
+    }
+    class NotificationEmail {
+        envoyer()
+    }
+    class NotificationSms {
+        envoyer()
+    }
+    class NotificationTest {
+        envoyer()
+    }
+```
+
 ## Exemple d'utilisation de l'injection de dépendances
 
 **ServiceNotification.java :**
@@ -105,3 +132,10 @@ public class Main {
     System.out.println("Dernier message enregistré : " + notifTest.dernierMessage);
   }
 }
+```
+
+## Sources
+
+- Gamma, Helm, Johnson, Vlissides, *Design Patterns : Catalogue des modèles de conception réutilisables*.
+- Eric et Elisabeth Freeman, *Design Patterns, tête la première*.
+- Joydip Kanjilal, article sur l'injection de dépendances et l'inversion de contrôle sur CodeGuru.

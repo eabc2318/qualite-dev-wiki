@@ -12,8 +12,32 @@ Ensuite, une classe contexte garde une référence vers cette interface et lui l
  
 En Java, on retrouve ce patron avec l’interface Comparator qui est utilisé pour le tri, ou avec les lambdas quand le traitement tient en une seule ligne.
 
-Un des ces plus grands point forts est qu’on évite les conditions à rallonge, ce qui est souple pour ajouter des nouveautés et que les règles métier sont bien séparées. Par contre, cela fait apparaître pas mal de petites classes dans le projet, et il faut que le code qui appelle choisisse ou fournisse la bonne stratégie.
+Un des ses plus grands point forts est qu’on évite les conditions à rallonge, ce qui est souple pour ajouter des nouveautés et que les règles métier sont bien séparées. Par contre, cela fait apparaître pas mal de petites classes dans le projet, et il faut que le code qui appelle choisisse ou fournisse la bonne stratégie.
 
+
+## Diagramme de classes
+
+```mermaid
+classDiagram
+    AlgoTrieTableau --> StrategieTri
+    StrategieTri <|-- TriBulle
+    StrategieTri <|-- TriSelection
+
+    class AlgoTrieTableau {
+        strategie
+        setStrategieTri()
+        AlgoTrier()
+    }
+    class StrategieTri {
+        trier()
+    }
+    class TriBulle {
+        trier()
+    }
+    class TriSelection {
+        trier()
+    }
+```
 
 ## Exemple d'utilisation de Stratégie
 
@@ -28,7 +52,6 @@ public interface StrategieTri {
 
 **TriBulle.java :**
 ```java
-import java.util.ArrayList;
 import java.util.List;
 
 public class TriBulle implements StrategieTri {
@@ -54,7 +77,6 @@ public class TriBulle implements StrategieTri {
 
 **TriSelection.java :**
 ```java
-import java.util.ArrayList;
 import java.util.List;
 
 public class TriSelection implements StrategieTri {
@@ -81,7 +103,6 @@ public class TriSelection implements StrategieTri {
 
 **AlgoTrieTableau.java :**
 ```java
-import java.util.ArrayList;
 import java.util.List;
 
 public class AlgoTrieTableau {
@@ -94,7 +115,7 @@ public class AlgoTrieTableau {
   }
 
   public void AlgoTrier(List<Integer> tab) {
-    if (strategie !== null && tab !== null) {
+    if (strategie != null && tab != null) {
       strategie.trier(tab);
     }
   }
@@ -117,7 +138,13 @@ public class Main {
     System.out.println("Tableau 1 trier par tri bulle:" + tab1);
     algo.setStrategieTri(new TriSelection());
     algo.AlgoTrier(tab2);
-    System.out.println("Tableau 2 trier par tri sélection:" + tab2);
+    System.out.println("Tableau 2 trié par tri sélection:" + tab2);
   }
 }
 ```
+
+## Sources
+
+- Gamma, Helm, Johnson, Vlissides, *Design Patterns : Catalogue des modèles de conception réutilisables*.
+- Eric et Elisabeth Freeman, *Design Patterns, tête la première*.
+- Refactoring.Guru — exemple d'implémentation du patron Stratégie en Java.
