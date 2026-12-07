@@ -1,10 +1,19 @@
 # Patron Stratégie (comportemental)
 
-Dans une application orientée objet, un même traitement peut comporter plusieurs variantes selon la situation, comme le choix d'un moyen de paiement, d'un mode de livraison ou d'un algorithme de tri. Lorsque ces variantes sont regroupées dans une même classe à l'aide de structures conditionnelles, la classe devient vite difficile à lire et à faire évoluer.
+Pour le patron Stratégie, dans une application orientée objet, un même traitement peut avoir plusieurs façons de se faire selon la situation.
 
-Le patron Stratégie résout ce problème en extrayant chaque variante dans une classe distincte qui implémente une interface commune. Une classe contexte conserve une référence vers cette interface et lui délègue l'exécution du traitement, ce qui permet de changer de comportement à l'exécution sans modifier le contexte. Dans un système de commande, l'interface commune définit la collecte des informations et le paiement, tandis que des classes dédiées gèrent le paiement par carte bancaire ou par PayPal, la commande se contentant d'appeler la stratégie fournie.
+Tout d’abord, on peut avoir comme choix un moyen de paiement, un mode de livraison ou un algorithme de tri. Quand toutes ces variantes sont mises dans une seule classe avec plein de if ou de switch, le code devient vite compliqué à lire et compliqué à faire évoluer.
 
-En Java, ce patron se retrouve notamment avec l'interface Comparator utilisée pour le tri ou avec les expressions lambda lorsque le comportement tient en une seule opération. Ses principaux atouts sont la réduction des conditions répétitives, la souplesse d'évolution et la clarté de séparation des règles métier. En contrepartie, il multiplie le nombre de petites classes dans le projet et impose que le code appelant sélectionné ou fournisse la stratégie adaptée.
+Le patron Stratégie règle ça en mettant chaque variante dans sa propre classe, et toutes ces classes suivent la même interface. 
+
+Ensuite, une classe contexte garde une référence vers cette interface et lui laisse faire le boulot. Comme ça, on peut changer le comportement pendant que le programme tourne, sans toucher à la classe contexte.
+
+ Par exemple, dans un système de commande, l’interface commune prévoit la collecte des infos et le paiement, puis des classes à part gèrent la carte bancaire ou PayPal, et la commande appelle juste la stratégie qu’on lui donne.
+ 
+En Java, on retrouve ce patron avec l’interface Comparator qui est utilisé pour le tri, ou avec les lambdas quand le traitement tient en une seule ligne.
+
+Un des ces plus grands point forts est qu’on évite les conditions à rallonge, ce qui est souple pour ajouter des nouveautés et que les règles métier sont bien séparées. Par contre, cela fait apparaître pas mal de petites classes dans le projet, et il faut que le code qui appelle choisisse ou fournisse la bonne stratégie.
+
 
 ## Exemple d'utilisation de Stratégie
 
