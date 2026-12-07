@@ -21,8 +21,7 @@ Un de ses plus grands points forts est qu’on réduit le couplage, qu’on faci
 public interface ServiceNotification {
   public void envoyer(String message);
 }
-
-
+```
 
 **NotificationEmail.java :**
 ```java
@@ -37,5 +36,72 @@ public class NotificationEmail implements ServiceNotification {
     System.out.println("Mail envoyé à " + adresse + " : " + message);
   }
 }
+```
 
 
+**NotificationSms.java :**
+```java
+public class NotificationSms implements ServiceNotification {
+  private String numero;
+
+  public NotificationSms(String numero) {
+    this.numero = numero;
+  }
+
+  public void envoyer(String message) {
+    System.out.println("SMS envoyé au " + numero + " : " + message);
+  }
+}
+```
+
+
+**NotificationTest.java :**
+```java
+public class NotificationTest implements ServiceNotification {
+  public String dernierMessage;
+
+  public NotificationTest() {}
+
+  public void envoyer(String message) {
+    this.dernierMessage = message;
+    System.out.println("[TEST] Notification simulée : " + message);
+  }
+}
+```
+
+
+**ServiceCommande.java :**
+```java
+public class ServiceCommande {
+  private ServiceNotification serviceNotification;
+
+  public ServiceCommande(ServiceNotification serviceNotification) {
+    this.serviceNotification = serviceNotification;
+  }
+
+  public void validerCommande(String reference) {
+    if (serviceNotification != null && reference != null) {
+      System.out.println("Commande " + reference + " validée.");
+      serviceNotification.envoyer("Commande " + reference + " confirmée.");
+    }
+  }
+}
+```
+
+
+**ServiceCommande.java :**
+```java
+public class Main {
+  public static void main(String[] args) {
+    ServiceCommande commandeMail = new ServiceCommande(new NotificationEmail("Lycanthropes@exemple.fr"));
+    commandeMail.validerCommande("CMD-01");
+
+    ServiceCommande commandeSms = new ServiceCommande(new NotificationSms("0667676767"));
+    commandeSms.validerCommande("CMD-02");
+
+    NotificationTest notifTest = new NotificationTest();
+    ServiceCommande commandeTest = new ServiceCommande(notifTest);
+    commandeTest.validerCommande("CMD-03");
+    System.out.println("Dernier message enregistré : " + notifTest.dernierMessage);
+  }
+}
